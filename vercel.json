@@ -1,0 +1,81 @@
+/**
+ * Target qualification fields and the keyword patterns used to detect them
+ * in a job's title/excerpt/description text.
+ *
+ * To add or change a field, edit this file only — nothing else needs to change.
+ * Keywords are matched case-insensitively as whole-ish word patterns.
+ */
+
+export type FieldName =
+  | "Agriculture"
+  | "Economics"
+  | "Statistics"
+  | "Agribusiness"
+  | "Business Administration";
+
+export const TARGET_FIELDS: Record<FieldName, RegExp[]> = {
+  Agriculture: [
+    /\bagricultur\w*/i,
+    /\bagronom\w*/i,
+    /\bagri[- ]?tech\w*/i,
+    /\bhorticultur\w*/i,
+    /\bcrop (science|production|management)\b/i,
+    /\bsoil scien\w*/i,
+    /\bfarm(ing|er|management)?\b/i,
+    /\blivestock\b/i,
+    /\bveterinary\b/i,
+    /\bagricultural (economics|engineering)\b/i,
+    /\birrigation\b/i,
+  ],
+  Economics: [
+    /\beconomic?s\b/i,
+    /\beconometric\w*/i,
+    /\bmacroeconomic\w*/i,
+    /\bmicroeconomic\w*/i,
+    /\bdevelopment economics\b/i,
+  ],
+  Statistics: [
+    /\bstatistic\w*/i,
+    /\bbiostatistic\w*/i,
+    /\bdata analy\w*/i,
+    /\bdata scien\w*/i,
+    /\bmonitoring and evaluation\b/i,
+    /\b(m\s?&\s?e)\b/i,
+    /\bdemography\b/i,
+  ],
+  Agribusiness: [
+    /\bagribusiness\w*/i,
+    /\bagri[- ]?business\w*/i,
+    /\bagricultural marketing\b/i,
+    /\bvalue chain\w*/i,
+    /\bagricultural trade\b/i,
+  ],
+  "Business Administration": [
+    /\bbusiness administration\b/i,
+    /\bbusiness management\b/i,
+    /\bMBA\b/,
+    /\bbachelor of business\b/i,
+    /\bBBA\b/,
+    /\bcommerce\b/i,
+    /\bbusiness studies\b/i,
+  ],
+};
+
+/**
+ * Given free text (title + excerpt + description), return the list of
+ * target fields it matches.
+ */
+export function matchFields(text: string): FieldName[] {
+  const matches: FieldName[] = [];
+  for (const [field, patterns] of Object.entries(TARGET_FIELDS) as [
+    FieldName,
+    RegExp[]
+  ][]) {
+    if (patterns.some((re) => re.test(text))) {
+      matches.push(field);
+    }
+  }
+  return matches;
+}
+
+export const ALL_FIELD_NAMES = Object.keys(TARGET_FIELDS) as FieldName[];
